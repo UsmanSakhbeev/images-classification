@@ -18,7 +18,7 @@ from transformers import AutoProcessor
 
 # ===== Настройки по умолчанию =====
 DEFAULT_MODEL_ID = "google/siglip-so400m-patch14-384"  # можно поменять на siglip2, если он у вас есть
-PROMPT_TEMPLATES = ["{s}", "a photo of {s}"]           # не синонимы, а шаблоны-обёртки
+PROMPT_TEMPLATES = ["{s}"]  # не синонимы, а шаблоны-обёртки
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff"}
 
 # ===== Утилиты =====
@@ -94,7 +94,10 @@ def load_tags(tags_csv: Path) -> List[TagItem]:
 # ===== Модель SigLIP: гибкая загрузка (новые/старые transformers) =====
 def load_siglip_modules(model_id: str, device: torch.device):
     try:
-        from transformers import SiglipTextModelWithProjection, SiglipVisionModelWithProjection
+        from transformers import (
+            SiglipTextModelWithProjection,
+            SiglipVisionModelWithProjection,
+        )
         text_model = SiglipTextModelWithProjection.from_pretrained(model_id).to(device).eval()
         vision_model = SiglipVisionModelWithProjection.from_pretrained(model_id).to(device).eval()
         for m in (text_model, vision_model):
