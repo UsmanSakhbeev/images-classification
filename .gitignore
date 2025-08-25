@@ -1,10 +1,30 @@
-# Python-generated files
+# Python / venv
 __pycache__/
-*.py[oc]
+*.py[cod]
+.venv/
+env/
+venv/
+
+# Build / tools
 build/
 dist/
-wheels/
-*.egg-info
+*.spec
 
-# Virtual environments
-.venv
+# Project caches & outputs
+cache/
+output/
+*.pt
+*.emb.pt
+*.meta.json
+*.bin
+*.safetensors
+*.onnx
+
+# Images (если НЕ хочешь хранить их в Git)
+images/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
