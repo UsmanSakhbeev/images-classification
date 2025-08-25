@@ -28,9 +28,12 @@ cd sigtagger
 python -m venv .venv
 source .venv/bin/activate
 
-# Для Windows PowerShell
-# py -m venv .venv
-# .\.venv\Scripts\Activate.ps1
+#Для Windows PowerShell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r .\requirements.txt
+
 
 # Установить зависимости
 pip install -U "torch>=2.1.0" "transformers>=4.44.0" "tqdm>=4.66.0" "Pillow>=10.0.0" "python-slugify>=8.0.0"
@@ -101,10 +104,7 @@ python sigtagger.py \
 
 * Переименование происходит **прямо в `images/`**. Конфликты имён решаются добавлением суффиксов `(2)`, `(3)` и т.д.
 * Всегда пишется отчёт `output/mapping.csv` с колонками: `old_name,new_name,tags,scores`.
-* Для стабильности русских тегов можно в коде оставить только русскую обёртку: вверху `sigtagger.py` изменить
 
-  ```python
-  PROMPT_TEMPLATES = ["{s}"]  # вместо ["{s}", "a photo of {s}"]
   ```
 
   Кэш эмбеддингов тегов пересчитается автоматически.
