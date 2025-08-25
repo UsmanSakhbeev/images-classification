@@ -1,0 +1,17 @@
+[project]
+name = "sigtagger"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=10.0.0",
+    "protobuf>=6.32.0",
+    "pyinstaller>=6.15.0",
+    "python-slugify>=8.0.0",
+    "sentencepiece>=0.2.1",
+    "torch>=2.1.0",
+    "torchvision>=0.23.0",
+    "tqdm>=4.66.0",
+    "transformers>=4.44.0",
+]
